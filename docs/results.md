@@ -18,4 +18,10 @@ P1.4 on 2026-11-30: One live trial returned 200 for GET and HEAD, and 403 for PO
 
 P1.5 on 2026-11-30: Eight mocked Python tests passed in 0.30 s. Bash syntax validation and the healthy Bash report through Ansible's local connection passed. In one controlled Docker stop/start trial, both probes exited 0 before stopping, 1 during the outage, and 0 after recovery. During the outage Python reported exited, null HTTP status and healthy=false. After restart the probe confirmed the expected greeting, Nginx as PID 1 and HTTP 200.
 
-P1.6 acceptance review: Three mocked AWS plan tests and eight Python tests passed. Both modules passed recursive formatting and validation. The live health report returned HTTP 200 and healthy=true, and the Docker plan found zero drift. The teardown preview counted three Terraform resources. Fresh recreation awaits approval.
+P1.6 acceptance review: Three mocked AWS plan tests and eight Python tests passed. Both modules passed recursive formatting and validation. The live health report returned HTTP 200 and healthy=true, and the Docker plan found zero drift. The teardown preview counted three Terraform resources. The subsequent rebuild is recorded below.
+
+## Clean rebuild and acceptance
+
+One local trial on December 2 removed the Terraform-managed container, bridge and image reference, verified container and network removal, and recreated all three resources. The downloaded base image remained cached. From the start of the creation plan through configuration and the successful HTTP check, elapsed wall time was **542 seconds**. The first play reported seven changes including its handler.
+
+On December 3 the rebuilt deployment returned HTTP 200 and the expected greeting. An immediate Ansible repeat reported six tasks OK, zero changed and zero failed. Terraform reported no drift. All eight Python tests passed.

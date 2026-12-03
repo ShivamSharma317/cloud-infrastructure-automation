@@ -80,3 +80,5 @@ These tests need no AWS credentials. Actual provisioning would require a separat
 ## Cleanup
 
 Review `terraform -chdir=terraform-local plan -destroy` before running `terraform -chdir=terraform-local destroy`. The lab container and bridge network are removed and Terraform releases its image reference. The image remains in Docker's cache. Container-local changes disappear. Source, example configuration and results stay in Git; live plans, state and real inventory are ignored.
+
+![Sanitized health report from the rebuilt local service](docs/health-check.png)
