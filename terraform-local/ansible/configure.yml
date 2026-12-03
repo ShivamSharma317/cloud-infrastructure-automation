@@ -1,0 +1,8 @@
+---
+- name: Configure the local portfolio web container
+  hosts: portfolio-p1-web
+  gather_facts: false
+  roles:
+    - common
+    - security
+    - nginx

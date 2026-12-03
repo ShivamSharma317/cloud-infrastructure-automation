@@ -1,0 +1,11 @@
+---
+- name: Bootstrap Python for Ansible modules
+  ansible.builtin.raw: |
+    set -e
+    if ! /usr/bin/python3 -c 'import apt' 2>/dev/null; then
+      apt-get update -qq
+      DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-apt
+      echo BOOTSTRAPPED
+    fi
+  register: common_bootstrap
+  changed_when: "'BOOTSTRAPPED' in common_bootstrap.stdout"

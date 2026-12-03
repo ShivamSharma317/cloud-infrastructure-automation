@@ -1,0 +1,26 @@
+---
+- name: Install Nginx without starting it as a background service
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+    policy_rc_d: 101
+
+- name: Render the lab landing page
+  ansible.builtin.template:
+    src: index.txt.j2
+    dest: /var/www/html/portfolio.txt
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Validate and publish the web configuration
+  ansible.builtin.copy:
+    src: nginx.conf
+    dest: /etc/nginx/portfolio.conf
+    owner: root
+    group: root
+    mode: "0600"
+    validate: "/usr/sbin/nginx -t -c %s"
+  notify: Reload running Nginx

@@ -1,0 +1,8 @@
+---
+- name: Reload running Nginx
+  ansible.builtin.shell: |
+    if [ "$(cat /proc/1/comm)" = nginx ]; then
+      kill -HUP 1 && echo reloaded
+    fi
+  register: nginx_reload
+  changed_when: nginx_reload.stdout == 'reloaded'

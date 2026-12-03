@@ -1,0 +1,7 @@
+[Unit]
+Description=Portfolio Nginx practice service
+
+[Service]
+WorkingDirectory=%h/.local/share/portfolio-nginx
+ExecStartPre=%h/.local/share/portfolio-nginx/usr/sbin/nginx -p %h/.local/share/portfolio-nginx/ -c nginx.conf -t
+ExecStart=%h/.local/share/portfolio-nginx/usr/sbin/nginx -p %h/.local/share/portfolio-nginx/ -c nginx.conf -g "daemon off;"

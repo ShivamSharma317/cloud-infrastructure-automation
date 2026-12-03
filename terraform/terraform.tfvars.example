@@ -1,0 +1,4 @@
+# Replace the documentation address with your current public IPv4 plus /32.
+admin_cidr = "192.0.2.10/32"
+ssh_public_key_path = "~/.ssh/portfolio.pub"
+enable_http = false
